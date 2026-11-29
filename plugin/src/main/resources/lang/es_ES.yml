@@ -20,4 +20,4 @@ toggle:
   disabled: '<prefix><white>Cosecha con azada <red>desactivada</red>.</white>'
 
 harvest:
-  no-seed: '<white><red>No</red> te quedan <seed> para replantar.</white>'
+  no-seed: '<white><red>Sin</red> <seed> para replantar.</white>'
