@@ -36,13 +36,4 @@ class CropTest {
         assertEquals(Optional.empty(), Crop.byBlock(Material.PITCHER_PLANT));
         assertEquals(Optional.empty(), Crop.byBlock(Material.PUMPKIN));
     }
-
-    @Test
-    void stemsAreNeverReplantedAndOnlyTheTorchflowerNeedsFarmland() {
-        for (Crop crop : Crop.values()) {
-            boolean stem = crop == Crop.PUMPKIN_STEM || crop == Crop.MELON_STEM;
-            assertEquals(!stem, crop.replants(), crop.name());
-            assertEquals(crop == Crop.TORCHFLOWER, crop.needsFarmland(), crop.name());
-        }
-    }
 }

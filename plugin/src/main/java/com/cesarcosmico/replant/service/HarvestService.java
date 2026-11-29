@@ -80,9 +80,12 @@ public final class HarvestService {
         Optional<Crop> crop = Crop.byBlock(broken.getType())
                 .filter(found -> appliesTo(player, found) && isRipe(found, broken.getBlockData()))
                 .filter(found -> canPlantAt(found, target(broken)));
+        BlockPosition position = BlockPosition.of(broken);
         if (crop.isPresent()) {
             boolean seedFromDrops = removeOneSeed(drops, crop.get().seed());
-            prepared.put(BlockPosition.of(broken), new Prepared(crop.get(), seedFromDrops));
+            prepared.put(position, new Prepared(crop.get(), seedFromDrops));
+        } else {
+            prepared.remove(position);
         }
     }
 
@@ -101,8 +104,9 @@ public final class HarvestService {
             return new HarvestResult.NoSeed(seed);
         }
         BlockData planted = ready.crop().planted().createBlockData();
-        if (planted instanceof Directional facing && broken.getBlockData() instanceof Directional before) {
-            facing.setFacing(before.getFacing());
+        // Only cocoa plants a directional block, and what broke is that same cocoa.
+        if (planted instanceof Directional facing) {
+            facing.setFacing(((Directional) broken.getBlockData()).getFacing());
         }
         target.setBlockData(planted);
         return HarvestResult.REPLANTED;
@@ -124,7 +128,7 @@ public final class HarvestService {
 
     private boolean holdsHoe(Player player) {
         Material held = player.getInventory().getItemInMainHand().getType();
-        // Read on every break: a datapack can change the tag on /minecraft:reload.
+        // Not kept between breaks: datapacks define the tag.
         return items.getTag(ItemTypeTagKeys.HOES).contains(TypedKey.create(RegistryKey.ITEM, held.getKey()));
     }
 
@@ -172,7 +176,7 @@ public final class HarvestService {
         return false;
     }
 
-    // Any slot, the off hand included, where a seed is often held next to the hoe; a renamed seed does not count.
+    // removeItem would skip the off hand.
     private static boolean removeOneSeed(Player player, Material seed) {
         return player.getInventory().removeItemAnySlot(ItemStack.of(seed)).isEmpty();
     }

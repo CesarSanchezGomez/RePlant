@@ -68,7 +68,7 @@ Messages are [MiniMessage](https://docs.advntr.dev/minimessage/format.html) in i
 that is misspelled or unknown shows up as plain text. A message with a legacy `§` color code is reported in the
 console when it loads, and the plugin's own text is used instead.
 
-`/replant reload` says how many values fell back to their default and how long it took. When it fails, the error is in
+`/replant reload` says how many warnings it logged and how long it took. When it fails, the error is in
 a hover over the message, which Bedrock players do not see: they find it in the console.
 
 ## Building

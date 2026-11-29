@@ -39,9 +39,11 @@ public final class HarvestListener implements Listener {
     // Planted only once the drops went through: if a plugin cancels them, the seed taken from them never drops either.
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDropped(BlockDropItemEvent event) {
-        if (harvest.replant(event.getBlockState(), event.getPlayer()) instanceof HarvestResult.NoSeed(Material seed)) {
-            event.getPlayer().sendActionBar(messages.get().get("harvest.no-seed",
-                    Placeholder.component("seed", Component.translatable(seed))));
+        switch (harvest.replant(event.getBlockState(), event.getPlayer())) {
+            case HarvestResult.NoSeed(Material seed) -> event.getPlayer().sendActionBar(messages.get().get(
+                    "harvest.no-seed", Placeholder.component("seed", Component.translatable(seed))));
+            case HarvestResult.NotHandled _, HarvestResult.Replanted _ -> {
+            }
         }
     }
 }
