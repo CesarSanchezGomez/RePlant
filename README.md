@@ -41,7 +41,7 @@ that another plugin cancels, such as one in a protected area, and one whose drop
 
 | Command | What it does | Permission | Default |
 |---|---|---|---|
-| `/replant` | Shows the commands you can use | `replant.command.help` | everyone |
+| `/replant` | Shows the hoe gesture and the commands you can use | `replant.command.help` | everyone |
 | `/replant toggle` | Turns harvesting with a hoe on or off for whoever runs it (a player, also through `/execute as`) | `replant.command.toggle` | everyone |
 | `/replant reload` | Reads `config.yml` and the language file again | `replant.command.reload` | op |
 

@@ -35,7 +35,9 @@ public final class RePlantCommand {
     private record HelpLine(String permission, String key, String usage) {
     }
 
+    // The hoe gesture is not a command, so its line has no usage; it shows only to whoever can use it.
     private static final List<HelpLine> HELP_LINES = List.of(
+            new HelpLine(HarvestService.HARVEST_PERMISSION, "command.help.harvest", ""),
             new HelpLine(TOGGLE, "command.help.toggle", "/replant toggle"),
             new HelpLine(RELOAD, "command.help.reload", "/replant reload"));
 

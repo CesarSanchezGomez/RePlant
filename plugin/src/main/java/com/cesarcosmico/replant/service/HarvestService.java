@@ -38,7 +38,7 @@ import java.util.function.Supplier;
  */
 public final class HarvestService {
 
-    private static final String HARVEST_PERMISSION = "replant.harvest";
+    public static final String HARVEST_PERMISSION = "replant.harvest";
 
     private record BlockPosition(UUID world, int x, int y, int z) {
 
