@@ -20,6 +20,7 @@ command:
   reload-failed: '<prefix><white>Reload <red>failed</red>: <hover:show_text:"<newline> <gray><white><error></white> <newline> The previous configuration is still active.</gray> <newline>">see the console</hover>.</white>'
   reload-running: '<prefix><white>A reload is <yellow>already running</yellow>; try again when it ends.</white>'
   players-only: '<prefix><white><red>Only players</red> can use this command.</white>'
+  no-permission: '<prefix><white>You <red>don''t</red> have permission to use this command.</white>'
 
 toggle:
   enabled: '<prefix><white>Harvesting with a hoe <green>on</green>.</white>'

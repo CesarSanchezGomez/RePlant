@@ -20,6 +20,7 @@ command:
   reload-failed: '<prefix><white>La recarga <red>falló</red>: <hover:show_text:"<newline> <gray><white><error></white> <newline> Sigue activa la configuración anterior.</gray> <newline>">mira la consola</hover>.</white>'
   reload-running: '<prefix><white>Ya hay una recarga <yellow>en curso</yellow>; vuelve a intentarlo cuando termine.</white>'
   players-only: '<prefix><white><red>Solo los jugadores</red> pueden usar este comando.</white>'
+  no-permission: '<prefix><white><red>No</red> tienes permiso para usar este comando.</white>'
 
 toggle:
   enabled: '<prefix><white>Cosecha con azada <green>activada</green>.</white>'

@@ -45,6 +45,10 @@ that another plugin cancels, such as one in a protected area, and one whose drop
 | `/replant toggle` | Turns harvesting with a hoe on or off for whoever runs it (a player, also through `/execute as`) | `replant.command.toggle` | everyone |
 | `/replant reload` | Reads `config.yml` and the language file again | `replant.command.reload` | op |
 
+`/replant` can be typed by anyone with one of the three command permissions, so a player who only has
+`replant.command.toggle` still finds `/replant toggle`. Without `replant.command.help`, `/replant` alone answers that
+they don't have permission instead of showing the help.
+
 | Permission | What it allows | Default |
 |---|---|---|
 | `replant.harvest` | Harvesting and planting again with a hoe, and the protection of unripe crops. Without it, a hoe breaks crops as in vanilla. | everyone |

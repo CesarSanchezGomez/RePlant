@@ -77,6 +77,11 @@ public final class RePlantCommand {
 
     private int help(CommandContext<CommandSourceStack> context) {
         CommandSender sender = context.getSource().getSender();
+        // A literal hidden by requires hides its subcommands too, so the help checks its permission here.
+        if (!sender.hasPermission(HELP)) {
+            sender.sendMessage(messages.get().get("command.no-permission"));
+            return Command.SINGLE_SUCCESS;
+        }
         List<Component> lines = new ArrayList<>();
         for (HelpLine line : HELP_LINES) {
             if (sender.hasPermission(line.permission())) {
