@@ -6,14 +6,14 @@ command:
   help:
     layout:
       - ''
-      - '<gradient:#B4E488:#7DD031>◤<st>                          </st></gradient> <prefix><gradient:#7DD031:#B4E488><st>                          </st>◥</gradient>'
+      - '<gradient:#B4E488:#7DD031>◤<st>                        </st></gradient> <prefix><gradient:#7DD031:#B4E488><st>                        </st>◥</gradient>'
       - ''
       - '<entries>'
       - ''
-      - '<gradient:#B4E488:#7DD031>◣<st>                                </st></gradient><gradient:#7DD031:#B4E488><st>                                 </st>◢</gradient>'
+      - '<gradient:#B4E488:#7DD031>◣<st>                              </st></gradient><gradient:#7DD031:#B4E488><st>                               </st>◢</gradient>'
       - ''
-    harvest: '   <color:#B4E488>•</color> <hover:show_text:"<newline> <gray>Gasta una semilla de lo que suelta, <newline> o del inventario si no suelta ninguna. <newline> Lo que no está maduro no se rompe.</gray> <newline>"><white>Romper con azada</white> <gray>un cultivo maduro</gray> <dark_gray>·</dark_gray> <gray>se vuelve a plantar</gray></hover>'
-    toggle: '   <color:#B4E488>•</color> <hover:show_text:"<newline> <gray>Solo para ti, y se queda así <newline> aunque salgas del servidor.</gray> <newline>"><white><usage></white> <dark_gray>·</dark_gray> <gray>activar o desactivar la cosecha con azada</gray></hover>'
+    harvest: '   <color:#B4E488>•</color> <hover:show_text:"<newline> <gray>Un cultivo maduro se vuelve a plantar <newline> con una semilla de lo que suelta, o del <newline> inventario si no suelta ninguna. <newline> Lo que no está maduro no se rompe.</gray> <newline>"><white>Cosechar con azada</white> <dark_gray>·</dark_gray> <gray>se vuelve a plantar</gray></hover>'
+    toggle: '   <color:#B4E488>•</color> <hover:show_text:"<newline> <gray>La cosecha con azada, solo para ti. <newline> Se queda así aunque salgas del servidor.</gray> <newline>"><white><usage></white> <dark_gray>·</dark_gray> <gray>activar o desactivar</gray></hover>'
     reload: '   <color:#B4E488>•</color> <hover:show_text:"<newline> <gray>config.yml y el archivo de idioma.</gray> <newline>"><white><usage></white> <dark_gray>·</dark_gray> <gray>volver a leer la config</gray></hover>'
   reloaded: '<prefix><white>Configuración <green>recargada</green> en <ms> ms.</white>'
   reloaded-with-warnings: '<prefix><white>Configuración recargada en <ms> ms con <yellow><count> aviso(s)</yellow>; revisa la consola.</white>'

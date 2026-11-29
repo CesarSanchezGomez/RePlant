@@ -6,14 +6,14 @@ command:
   help:
     layout:
       - ''
-      - '<gradient:#B4E488:#7DD031>◤<st>                          </st></gradient> <prefix><gradient:#7DD031:#B4E488><st>                          </st>◥</gradient>'
+      - '<gradient:#B4E488:#7DD031>◤<st>                        </st></gradient> <prefix><gradient:#7DD031:#B4E488><st>                        </st>◥</gradient>'
       - ''
       - '<entries>'
       - ''
-      - '<gradient:#B4E488:#7DD031>◣<st>                                </st></gradient><gradient:#7DD031:#B4E488><st>                                 </st>◢</gradient>'
+      - '<gradient:#B4E488:#7DD031>◣<st>                              </st></gradient><gradient:#7DD031:#B4E488><st>                               </st>◢</gradient>'
       - ''
-    harvest: '   <color:#B4E488>•</color> <hover:show_text:"<newline> <gray>Takes one seed from what it drops, <newline> or from your inventory if it drops <newline> none. Unripe crops do not break.</gray> <newline>"><white>Break with a hoe</white> <gray>a ripe crop</gray> <dark_gray>·</dark_gray> <gray>plant it again</gray></hover>'
-    toggle: '   <color:#B4E488>•</color> <hover:show_text:"<newline> <gray>Only for you, and it stays <newline> that way after you log out.</gray> <newline>"><white><usage></white> <dark_gray>·</dark_gray> <gray>turn harvesting with a hoe on or off</gray></hover>'
+    harvest: '   <color:#B4E488>•</color> <hover:show_text:"<newline> <gray>A ripe crop is planted again with <newline> one seed from what it drops, or from <newline> your inventory if it drops none. <newline> Unripe crops do not break.</gray> <newline>"><white>Harvest with a hoe</white> <dark_gray>·</dark_gray> <gray>plant it again</gray></hover>'
+    toggle: '   <color:#B4E488>•</color> <hover:show_text:"<newline> <gray>Harvesting with a hoe, only for you. <newline> It stays that way after you log out.</gray> <newline>"><white><usage></white> <dark_gray>·</dark_gray> <gray>harvesting on or off</gray></hover>'
     reload: '   <color:#B4E488>•</color> <hover:show_text:"<newline> <gray>config.yml and the language file.</gray> <newline>"><white><usage></white> <dark_gray>·</dark_gray> <gray>read the config again</gray></hover>'
   reloaded: '<prefix><white>Configuration <green>reloaded</green> in <ms> ms.</white>'
   reloaded-with-warnings: '<prefix><white>Configuration reloaded in <ms> ms with <yellow><count> warning(s)</yellow>; see the console.</white>'
