@@ -18,6 +18,7 @@ permissions:
     children:
       replant.harvest: true
       replant.command.help: true
+      replant.command.toggle: true
   replant.admin:
     description: 'Administrator features.'
     default: op
@@ -28,6 +29,9 @@ permissions:
     default: true
   replant.command.help:
     description: 'Show the help with /replant.'
+    default: true
+  replant.command.toggle:
+    description: 'Turn harvesting with a hoe on or off for yourself with /replant toggle.'
     default: true
   replant.command.reload:
     description: 'Reload the configuration with /replant reload.'

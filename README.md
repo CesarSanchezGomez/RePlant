@@ -10,7 +10,8 @@ Break a crop while holding a hoe (any item in the `minecraft:hoes` tag, so a dat
 - **Ripe:** it drops what it drops in vanilla, Fortune included, and is planted again at its first stage.
 - **Not ripe yet:** it does not break, and nothing is said.
 
-Without a hoe, crops break as in vanilla.
+Without a hoe, crops break as in vanilla. Each player can turn all of this off for themselves with `/replant toggle`;
+it starts on, and the choice is saved with the player, so it lasts across reconnects and restarts.
 
 Planting again costs one seed. It is taken from the drops first and, if they have none, from your inventory: any slot,
 the off hand included, and only seeds that are not renamed or otherwise changed. With no seed, the action bar says so
@@ -41,6 +42,7 @@ that another plugin cancels, such as one in a protected area, and one whose drop
 | Command | What it does | Permission | Default |
 |---|---|---|---|
 | `/replant` | Shows the commands you can use | `replant.command.help` | everyone |
+| `/replant toggle` | Turns harvesting with a hoe on or off for whoever runs it (a player, also through `/execute as`) | `replant.command.toggle` | everyone |
 | `/replant reload` | Reads `config.yml` and the language file again | `replant.command.reload` | op |
 
 | Permission | What it allows | Default |
@@ -49,7 +51,7 @@ that another plugin cancels, such as one in a protected area, and one whose drop
 
 | Group | Grants |
 |---|---|
-| `replant.use` (everyone) | `replant.harvest` and `replant.command.help` |
+| `replant.use` (everyone) | `replant.harvest`, `replant.command.help` and `replant.command.toggle` |
 | `replant.admin` (op) | `replant.command.reload` |
 | `replant.*` (op) | `replant.use` and `replant.admin` |
 

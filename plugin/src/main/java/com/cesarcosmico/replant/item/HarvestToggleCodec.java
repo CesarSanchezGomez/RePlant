@@ -16,4 +16,12 @@ public final class HarvestToggleCodec {
     public boolean isEnabled(Player player) {
         return !player.getPersistentDataContainer().getOrDefault(key, PersistentDataType.BOOLEAN, false);
     }
+
+    public void setEnabled(Player player, boolean enabled) {
+        if (enabled) {
+            player.getPersistentDataContainer().remove(key);
+        } else {
+            player.getPersistentDataContainer().set(key, PersistentDataType.BOOLEAN, true);
+        }
+    }
 }

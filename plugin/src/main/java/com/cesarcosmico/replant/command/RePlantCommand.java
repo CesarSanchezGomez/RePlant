@@ -1,5 +1,6 @@
 package com.cesarcosmico.replant.command;
 
+import com.cesarcosmico.replant.service.HarvestService;
 import com.cesarcosmico.replant.text.Messages;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
@@ -11,6 +12,7 @@ import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,14 +30,17 @@ public final class RePlantCommand {
 
     private static final String HELP = "replant.command.help";
     private static final String RELOAD = "replant.command.reload";
+    private static final String TOGGLE = "replant.command.toggle";
 
     private record HelpLine(String permission, String key, String usage) {
     }
 
     private static final List<HelpLine> HELP_LINES = List.of(
+            new HelpLine(TOGGLE, "command.help.toggle", "/replant toggle"),
             new HelpLine(RELOAD, "command.help.reload", "/replant reload"));
 
     private final Supplier<Messages> messages;
+    private final HarvestService harvest;
     private final Supplier<CompletableFuture<Integer>> reload;
     private final Function<CommandSender, Executor> replies;
     private final Logger logger;
@@ -45,9 +50,11 @@ public final class RePlantCommand {
      * @param reload starts a reload, which completes with how many warnings it logged
      * @param replies where a sender is told the result
      */
-    public RePlantCommand(Supplier<Messages> messages, Supplier<CompletableFuture<Integer>> reload,
-                           Function<CommandSender, Executor> replies, Logger logger) {
+    public RePlantCommand(Supplier<Messages> messages, HarvestService harvest,
+                          Supplier<CompletableFuture<Integer>> reload, Function<CommandSender, Executor> replies,
+                          Logger logger) {
         this.messages = messages;
+        this.harvest = harvest;
         this.reload = reload;
         this.replies = replies;
         this.logger = logger;
@@ -55,8 +62,11 @@ public final class RePlantCommand {
 
     public LiteralCommandNode<CommandSourceStack> build() {
         return Commands.literal("replant")
-                .requires(source -> allowed(source, HELP) || allowed(source, RELOAD))
+                .requires(source -> allowed(source, HELP) || allowed(source, TOGGLE) || allowed(source, RELOAD))
                 .executes(this::help)
+                .then(Commands.literal("toggle")
+                        .requires(source -> allowed(source, TOGGLE))
+                        .executes(this::toggle))
                 .then(Commands.literal("reload")
                         .requires(source -> allowed(source, RELOAD))
                         .executes(this::reload))
@@ -74,6 +84,16 @@ public final class RePlantCommand {
         // One message, like a page of a list, so the help stays together in chat.
         sender.sendMessage(messages.get().get("command.help.layout",
                 Placeholder.component("entries", Component.join(JoinConfiguration.newlines(), lines))));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    // It acts on whoever runs the command, which /execute as can change, as Paper's command docs ask.
+    private int toggle(CommandContext<CommandSourceStack> context) {
+        if (!(context.getSource().getExecutor() instanceof Player player)) {
+            context.getSource().getSender().sendMessage(messages.get().get("command.players-only"));
+            return Command.SINGLE_SUCCESS;
+        }
+        player.sendMessage(messages.get().get(harvest.toggle(player) ? "toggle.enabled" : "toggle.disabled"));
         return Command.SINGLE_SUCCESS;
     }
 

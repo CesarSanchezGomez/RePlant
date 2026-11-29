@@ -108,6 +108,13 @@ public final class HarvestService {
         return HarvestResult.REPLANTED;
     }
 
+    /** Turns RePlant on or off for the player, and says whether it is on now. */
+    public boolean toggle(Player player) {
+        boolean enabled = !toggles.isEnabled(player);
+        toggles.setEnabled(player, enabled);
+        return enabled;
+    }
+
     private boolean appliesTo(Player player, Crop crop) {
         if (!settings.get().crops().contains(crop) || player.getGameMode() == GameMode.CREATIVE) {
             return false;

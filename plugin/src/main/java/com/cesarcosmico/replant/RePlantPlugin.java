@@ -52,8 +52,8 @@ public final class RePlantPlugin extends JavaPlugin {
         }
         HarvestService harvest = new HarvestService(settings, new HarvestToggleCodec(Keys.create(this)), getServer());
         getServer().getPluginManager().registerEvents(new HarvestListener(harvest, messages), this);
-        RePlantCommand command = new RePlantCommand(messages, () -> reload(settings, messages), this::replies,
-                getLogger());
+        RePlantCommand command = new RePlantCommand(messages, harvest, () -> reload(settings, messages),
+                this::replies, getLogger());
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
                 event.registrar().register(command.build(), COMMAND_DESCRIPTION, List.of()));
     }
