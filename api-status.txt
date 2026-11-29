@@ -1,0 +1,3 @@
+# Paper API this plugin uses that is experimental or depends on the Minecraft version.
+# Check it again on every Paper update.
+Experimental io.papermc.paper.registry.tag.Tag

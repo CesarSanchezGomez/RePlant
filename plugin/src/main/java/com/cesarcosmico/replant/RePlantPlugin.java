@@ -6,6 +6,10 @@ import com.cesarcosmico.replant.config.ConfigHolder;
 import com.cesarcosmico.replant.config.ConfigReader;
 import com.cesarcosmico.replant.config.ConfigValidator;
 import com.cesarcosmico.replant.config.RePlantSettings;
+import com.cesarcosmico.replant.item.HarvestToggleCodec;
+import com.cesarcosmico.replant.item.Keys;
+import com.cesarcosmico.replant.listener.HarvestListener;
+import com.cesarcosmico.replant.service.HarvestService;
 import com.cesarcosmico.replant.text.Messages;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.command.CommandSender;
@@ -46,6 +50,8 @@ public final class RePlantPlugin extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+        HarvestService harvest = new HarvestService(settings, new HarvestToggleCodec(Keys.create(this)), getServer());
+        getServer().getPluginManager().registerEvents(new HarvestListener(harvest, messages), this);
         RePlantCommand command = new RePlantCommand(messages, () -> reload(settings, messages), this::replies,
                 getLogger());
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
@@ -55,7 +61,7 @@ public final class RePlantPlugin extends JavaPlugin {
     // Every file loads before anything is swapped, so a broken one keeps the old state; files are read off the main
     // thread, as Paper's docs ask, and parsing (it reads the server) and the swap on it.
     private CompletableFuture<Integer> reload(ConfigHolder<RePlantSettings> settings,
-                                              ConfigHolder<Messages> messages) {
+                                             ConfigHolder<Messages> messages) {
         List<String> warnings = new CopyOnWriteArrayList<>();
         Consumer<String> warn = warning -> {
             warnings.add(warning);

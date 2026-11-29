@@ -16,12 +16,16 @@ permissions:
     description: 'Player features.'
     default: true
     children:
+      replant.harvest: true
       replant.command.help: true
   replant.admin:
     description: 'Administrator features.'
     default: op
     children:
       replant.command.reload: true
+  replant.harvest:
+    description: 'Harvest ripe crops with a hoe and plant them again.'
+    default: true
   replant.command.help:
     description: 'Show the help with /replant.'
     default: true
