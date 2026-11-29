@@ -1,0 +1,30 @@
+name: RePlant
+version: '${version}'
+main: com.cesarcosmico.replant.RePlantPlugin
+api-version: '26.2'
+authors: [ CesarCosmico ]
+description: 'Harvest ripe crops with a hoe and plant them again.'
+
+permissions:
+  replant.*:
+    description: 'Full access to RePlant.'
+    default: op
+    children:
+      replant.use: true
+      replant.admin: true
+  replant.use:
+    description: 'Player features.'
+    default: true
+    children:
+      replant.command.help: true
+  replant.admin:
+    description: 'Administrator features.'
+    default: op
+    children:
+      replant.command.reload: true
+  replant.command.help:
+    description: 'Show the help with /replant.'
+    default: true
+  replant.command.reload:
+    description: 'Reload the configuration with /replant reload.'
+    default: op

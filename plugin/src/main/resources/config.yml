@@ -1,0 +1,6 @@
+# RePlant: general settings. /replant reload applies this file.
+
+config-version: 1
+
+# File in lang/ that player messages come from: en_US, es_ES or a copy of your own.
+language: 'en_US'
